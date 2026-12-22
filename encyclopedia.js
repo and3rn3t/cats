@@ -637,7 +637,7 @@ function showGeographyMap() {
         const regionFacts = ENCYCLOPEDIA_FACTS.regions[region];
         
         html += `
-            <div class="region-card" onclick="showRegionDetails('${region.replace(/'/g, "\\'")}')" tabindex="0" role="button">
+            <div class="region-card" onclick="showRegionDetails('${region.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}')" tabindex="0" role="button">
                 <div class="region-header">
                     <h4>📍 ${region}</h4>
                     <span class="region-count">${collectedInRegion}/${totalInRegion} discovered</span>
