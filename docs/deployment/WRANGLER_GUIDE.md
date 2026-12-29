@@ -33,7 +33,7 @@ npm run deploy:prod
 npm run deploy:preview
 
 # Or use wrangler directly
-wrangler pages deploy . --project-name=cat-collector
+wrangler pages deploy public --project-name=cat-collector
 ```
 
 ### Development
@@ -42,7 +42,7 @@ wrangler pages deploy . --project-name=cat-collector
 # Start local dev server
 npm run dev
 # Or
-python -m http.server 8000
+python -m http.server 8000 --directory public
 ```
 
 ## Deployment Workflows
@@ -109,7 +109,7 @@ git push origin main
 ```toml
 name = "cat-collector"
 compatibility_date = "2025-10-03"
-pages_build_output_dir = "."
+pages_build_output_dir = "public"
 
 [env.production]
 name = "cat-collector"
@@ -120,10 +120,10 @@ name = "cat-collector"
 ```json
 {
   "scripts": {
-    "dev": "python -m http.server 8000",
-    "deploy": "wrangler pages deploy . --project-name=cat-collector --commit-dirty=true",
-    "deploy:prod": "wrangler pages deploy . --project-name=cat-collector --branch=main",
-    "preview": "wrangler pages deploy . --project-name=cat-collector --branch=preview"
+    "dev": "python -m http.server 8000 --directory public",
+    "deploy": "wrangler pages deploy public --project-name=cat-collector --commit-dirty=true",
+    "deploy:prod": "wrangler pages deploy public --project-name=cat-collector --branch=main",
+    "preview": "wrangler pages deploy public --project-name=cat-collector --branch=preview"
   }
 }
 ```
@@ -134,13 +134,13 @@ name = "cat-collector"
 
 ```bash
 # Deploy with uncommitted changes
-wrangler pages deploy . --project-name=cat-collector --commit-dirty=true
+wrangler pages deploy public --project-name=cat-collector --commit-dirty=true
 
 # Deploy specific directory
 wrangler pages deploy ./dist --project-name=cat-collector
 
 # Deploy to specific branch
-wrangler pages deploy . --project-name=cat-collector --branch=preview
+wrangler pages deploy public --project-name=cat-collector --branch=preview
 ```
 
 ### Project Management
@@ -166,7 +166,7 @@ wrangler pages deployment tail --project-name=cat-collector
 wrangler pages dev .
 
 # Or use simple HTTP server
-python -m http.server 8000
+python -m http.server 8000 --directory public
 ```
 
 ## Understanding Deployments
@@ -221,7 +221,7 @@ wrangler pages deployment list --project-name=cat-collector
 
 ```bash
 # Allow deploying with uncommitted changes
-wrangler pages deploy . --project-name=cat-collector --commit-dirty=true
+wrangler pages deploy public --project-name=cat-collector --commit-dirty=true
 
 # Or use the npm script
 npm run deploy
@@ -304,13 +304,8 @@ git push origin main
 
 ### Fast Deployment
 
-1. **Use `.wranglerignore`** - Exclude unnecessary files:
-
-   ```
-   docs/
-   node_modules/
-   .git/
-   ```
+1. **Keep the site in `public/`** - Only that folder is published, so docs and settings files stay off the site.
+   Cloudflare Pages does not read a `.wranglerignore`.
 
 2. **Compress assets** - Wrangler automatically compresses files
 
@@ -337,7 +332,7 @@ wrangler pages deployment list --project-name=cat-collector
 ```
 cat-collector/
 ├── wrangler.toml          # Wrangler configuration
-├── .wranglerignore        # Files to exclude from deployment
+├── public/                # The site: the only folder that is published
 ├── .gitignore             # Git ignore (includes Wrangler cache)
 ├── package.json           # NPM scripts for easy deployment
 └── docs/

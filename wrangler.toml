@@ -5,7 +5,8 @@ name = "cat-collector"
 compatibility_date = "2025-10-03"
 
 # Pages-specific configuration
-pages_build_output_dir = "."
+# Only this folder is published. Everything else in the repository stays off the site.
+pages_build_output_dir = "public"
 
 # Custom domain (configured in Cloudflare dashboard)
 # Production: https://cats.andernet.dev

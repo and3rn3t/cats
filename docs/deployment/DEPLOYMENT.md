@@ -43,7 +43,7 @@ Every time you push to `main`, Cloudflare Pages automatically:
 ```bash
 # 1. Make your changes
 # 2. Test locally
-python -m http.server 8000
+python -m http.server 8000 --directory public
 # Visit http://localhost:8000
 
 # 3. Commit changes
@@ -72,7 +72,7 @@ npm run deploy:prod
 npm run deploy:preview
 
 # Or use wrangler directly
-wrangler pages deploy . --project-name=cat-collector
+wrangler pages deploy public --project-name=cat-collector
 ```
 
 **First-time setup:**
@@ -143,7 +143,7 @@ The game uses version query strings for cache busting:
 
 When releasing a new version:
 
-1. Update version numbers in `index.html`
+1. Update version numbers in `public/index.html`
 2. Commit and push
 3. Cloudflare automatically serves new files
 
@@ -217,7 +217,7 @@ Potential Cloudflare features to explore:
 
 - **Cloudflare Docs**: <https://developers.cloudflare.com/pages/>
 - **GitHub Issues**: Use repository issues for bug reports
-- **Local Development**: `python -m http.server 8000`
+- **Local Development**: `python -m http.server 8000 --directory public`
 
 ---
 

@@ -3,10 +3,10 @@
   "version": "2.9.0",
   "description": "Cat Collector - A fun, educational game for ages 10-12",
   "scripts": {
-    "dev": "python -m http.server 8000",
-    "deploy": "wrangler pages deploy . --project-name=cat-collector --commit-dirty=true",
-    "deploy:prod": "wrangler pages deploy . --project-name=cat-collector --branch=main",
-    "preview": "wrangler pages deploy . --project-name=cat-collector --branch=preview"
+    "dev": "python -m http.server 8000 --directory public",
+    "deploy": "wrangler pages deploy public --project-name=cat-collector --commit-dirty=true",
+    "deploy:prod": "wrangler pages deploy public --project-name=cat-collector --branch=main",
+    "preview": "wrangler pages deploy public --project-name=cat-collector --branch=preview"
   },
   "repository": {
     "type": "git",

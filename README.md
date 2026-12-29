@@ -4,8 +4,8 @@ A fun, graphical cat collection game designed for ages 10-12! Discover and care 
 
 [![Game Screenshot](https://img.shields.io/badge/Play-Now-brightgreen?style=for-the-badge)](#-quick-start)
 [![MIT License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
-[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)](index.html)
-[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](game.js)
+[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)](public/index.html)
+[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](public/game.js)
 
 ## 📚 Documentation
 
@@ -106,7 +106,7 @@ A fun, graphical cat collection game designed for ages 10-12! Discover and care 
 **Play in 3 Easy Steps:**
 
 1. **Download** the project files (or clone the repository)
-2. **Open** `index.html` in your web browser
+2. **Open** `public/index.html` in your web browser
 3. **Start exploring** for cats and building your collection!
 
 **No installation, no dependencies, no build process required!**
@@ -117,7 +117,7 @@ For detailed instructions, see the [Quick Start Guide](QUICKSTART.md).
 
 ### Getting Started
 
-1. Open `index.html` in your web browser
+1. Open `public/index.html` in your web browser
 2. Click "Explore for Cats" to venture into the wild
 3. When you encounter a cat, **study their stats carefully!** 📊
 4. Choose the right action based on their stats:
@@ -179,10 +179,10 @@ The game includes 25 cat breeds from around the world:
 
 ### Files Structure
 
-- `index.html` - Main game page
-- `styles.css` - Graphic novel style CSS
-- `game.js` - Game logic and mechanics
-- `catData.js` - Database of all 25 cat breeds
+- `public/index.html` - Main game page
+- `public/styles.css` - Graphic novel style CSS
+- `public/game.js` - Game logic and mechanics
+- `public/catData.js` - Database of all 25 cat breeds
 
 ### Technologies Used
 
