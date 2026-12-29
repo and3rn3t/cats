@@ -3,6 +3,15 @@
  * Manages different biomes/locations for cat exploration
  */
 
+/**
+ * Get the IDs of the cats that live in an environment, as catData.js has them
+ * @param {string} environmentId - Environment ID
+ * @returns {Array} Array of cat IDs
+ */
+function getCatIdsOf(environmentId) {
+    return CAT_BREEDS.filter(cat => cat.environment === environmentId).map(cat => cat.id);
+}
+
 // Environment definitions
 const ENVIRONMENTS = {
     forest: {
@@ -17,7 +26,7 @@ const ENVIRONMENTS = {
             groundGradient: ['#228B22', '#2E8B57'], // Green forest floor
             accentColor: '#654321' // Brown for trees
         },
-        catIds: [1, 2, 3, 4, 5, 6, 7, 8] // 8 cats - will be updated with actual distribution
+        catIds: getCatIdsOf('forest')
     },
     mountain: {
         id: 'mountain',
@@ -32,7 +41,7 @@ const ENVIRONMENTS = {
             groundGradient: ['#D3D3D3', '#FFFFFF'], // Gray rocks to white snow
             accentColor: '#708090' // Slate gray for rocks
         },
-        catIds: [9, 10, 11, 12, 13, 14, 15, 16]
+        catIds: getCatIdsOf('mountain')
     },
     desert: {
         id: 'desert',
@@ -47,7 +56,7 @@ const ENVIRONMENTS = {
             groundGradient: ['#F4A460', '#DEB887'], // Sandy brown
             accentColor: '#8B4513' // Brown for rocks/cacti
         },
-        catIds: [17, 18, 19, 20, 21, 22, 23, 24]
+        catIds: getCatIdsOf('desert')
     },
     city: {
         id: 'city',
@@ -62,7 +71,7 @@ const ENVIRONMENTS = {
             groundGradient: ['#808080', '#A9A9A9'], // Gray pavement
             accentColor: '#2F4F4F' // Dark slate for buildings
         },
-        catIds: [25, 26, 27, 28, 29, 30, 31, 32]
+        catIds: getCatIdsOf('city')
     },
     beach: {
         id: 'beach',
@@ -77,7 +86,7 @@ const ENVIRONMENTS = {
             groundGradient: ['#F0E68C', '#FFE4B5'], // Sandy beach
             accentColor: '#20B2AA' // Light sea green for water
         },
-        catIds: [33, 34, 35, 36, 37, 38, 39, 40]
+        catIds: getCatIdsOf('beach')
     }
 };
 
