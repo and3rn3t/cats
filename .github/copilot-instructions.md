@@ -268,22 +268,24 @@ legendary: 2%    // Extremely rare
 
 ```
 cats/
-├── index.html          # Main UI structure
-├── styles.css          # All styling (single file)
-├── game.js            # Core game logic
-├── catData.js         # Cat breed database (40 cats)
-├── achievements.js    # 36 achievements system
-├── analytics.js       # Analytics dashboard
-├── animations.js      # Visual effects & particles
-├── audio.js           # Sound system
-├── challenges.js      # Daily challenges & streaks
-├── encyclopedia.js    # Educational content system
-├── environments.js    # 5 environment system
-├── milestones.js      # Rarity milestone rewards (v2.9.0)
-├── minigames.js       # 3 mini-games
-├── personalities.js   # Cat personality traits (v2.9.0)
-├── tutorial.js        # Tutorial & tooltips (v2.9.0)
-├── visuals.js         # Canvas rendering
+├── public/            # The published site: nothing outside this folder goes live
+│   ├── index.html          # Main UI structure
+│   ├── styles.css          # All styling (single file)
+│   ├── game.js            # Core game logic
+│   ├── catData.js         # Cat breed database (40 cats)
+│   ├── achievements.js    # 36 achievements system
+│   ├── analytics.js       # Analytics dashboard
+│   ├── animations.js      # Visual effects & particles
+│   ├── audio.js           # Sound system
+│   ├── challenges.js      # Daily challenges & streaks
+│   ├── encyclopedia.js    # Educational content system
+│   ├── environments.js    # 5 environment system
+│   ├── milestones.js      # Rarity milestone rewards (v2.9.0)
+│   ├── minigames.js       # 3 mini-games
+│   ├── personalities.js   # Cat personality traits (v2.9.0)
+│   ├── tutorial.js        # Tutorial & tooltips (v2.9.0)
+│   ├── visuals.js         # Canvas rendering
+│   └── 404.html          # Page for an address that does not exist
 ├── docs/              # Documentation
 │   ├── guides/        # Player & developer guides
 │   ├── reference/     # Quick references

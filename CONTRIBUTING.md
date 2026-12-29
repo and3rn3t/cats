@@ -15,7 +15,7 @@ Cat Collector aims to be:
 
 1. **Fork the repository** on GitHub
 2. **Clone your fork** locally
-3. **Open `index.html`** in your browser to play
+3. **Open `public/index.html`** in your browser to play
 4. **Make your changes** using any text editor
 5. **Test thoroughly** in multiple browsers
 6. **Submit a pull request**
@@ -38,14 +38,14 @@ git clone https://github.com/YOUR_USERNAME/cats.git
 cd cats
 
 # Open in browser
-# Simply double-click index.html or use a local server
+# Simply double-click public/index.html or use a local server
 ```
 
 For development with hot reload, you can use any static server:
 
 ```bash
 # Using Python (if installed)
-python -m http.server 8000
+python -m http.server 8000 --directory public
 
 # Using Node.js (if installed)
 npx serve .
@@ -57,7 +57,7 @@ npx serve .
 
 The easiest way to contribute! We love adding new cat breeds.
 
-1. Open `catData.js`
+1. Open `public/catData.js`
 2. Add your cat to the `CAT_BREEDS` array:
 
 ```javascript
