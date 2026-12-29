@@ -26,6 +26,9 @@ let gameState = {
     completedMilestones: new Set()
 };
 
+// The other files read window.gameState. A top-level `let` is not on window by itself.
+window.gameState = gameState;
+
 // Canvas setup
 const canvas = document.getElementById('game-canvas');
 const ctx = canvas?.getContext('2d');

@@ -314,24 +314,9 @@ function handleEnvironmentSelect(environmentId) {
         return;
     }
     
-    // Try to select environment
-    if (selectEnvironment(environmentId, gameState)) {
-        // Play button sound
-        if (window.playButtonClick) {
-            playButtonClick();
-        }
-        
-        // Re-render selector
-        renderEnvironmentSelector(gameState);
-        
-        // Redraw game scene with new environment
-        if (window.drawGame) {
-            drawGame();
-        }
-        
-        // Update UI message
-        showEnvironmentChangeMessage(environmentId);
-    }
+    // Switches, saves, redraws the scene and the selector, and plays the sound (game.js)
+    switchEnvironment(environmentId);
+    showEnvironmentChangeMessage(environmentId);
 }
 
 /**

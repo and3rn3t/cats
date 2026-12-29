@@ -184,9 +184,9 @@ const ACHIEVEMENTS = [
     {
         id: 'continent_collector',
         name: 'World Traveler',
-        description: 'Collect cats from 5 different continents',
+        description: 'Collect cats from 4 different continents',
         icon: '🌍',
-        requirement: (state) => checkContinents(state) >= 5,
+        requirement: (state) => checkContinents(state) >= 4,
         rarity: 'rare'
     },
     // Environment Unlock Achievements
@@ -195,7 +195,7 @@ const ACHIEVEMENTS = [
         name: 'Peak Explorer',
         description: 'Unlock the Snowy Peaks environment',
         icon: '⛰️',
-        requirement: (state) => state.unlockedEnvironments?.has('mountain') || false,
+        requirement: (state) => state.environmentsUnlocked?.includes('mountain') || false,
         rarity: 'uncommon'
     },
     {
@@ -203,7 +203,7 @@ const ACHIEVEMENTS = [
         name: 'Desert Wanderer',
         description: 'Unlock the Golden Sands environment',
         icon: '🏜️',
-        requirement: (state) => state.unlockedEnvironments?.has('desert') || false,
+        requirement: (state) => state.environmentsUnlocked?.includes('desert') || false,
         rarity: 'rare'
     },
     {
@@ -211,7 +211,7 @@ const ACHIEVEMENTS = [
         name: 'Urban Explorer',
         description: 'Unlock the Urban Jungle environment',
         icon: '🏙️',
-        requirement: (state) => state.unlockedEnvironments?.has('city') || false,
+        requirement: (state) => state.environmentsUnlocked?.includes('city') || false,
         rarity: 'rare'
     },
     {
@@ -219,7 +219,7 @@ const ACHIEVEMENTS = [
         name: 'Beach Comber',
         description: 'Unlock the Tropical Paradise environment',
         icon: '🏖️',
-        requirement: (state) => state.unlockedEnvironments?.has('beach') || false,
+        requirement: (state) => state.environmentsUnlocked?.includes('beach') || false,
         rarity: 'epic'
     },
     // Environment Collection Achievements
@@ -373,7 +373,20 @@ function checkContinents(state) {
         'Persia': 'Asia',
         'Mediterranean': 'Europe',
         'Southeast Asia': 'Asia',
-        'Cyprus': 'Asia'
+        'Cyprus': 'Asia',
+        'Arabian Peninsula': 'Asia',
+        'Myanmar (Burma)': 'Asia',
+        'Persia (Iran)': 'Asia',
+        'Singapore': 'Asia',
+        'Ethiopia': 'Africa',
+        'Sahara Desert': 'Africa',
+        'England': 'Europe',
+        'Europe': 'Europe',
+        'France': 'Europe',
+        'USA': 'North America',
+        'USA (hybrid)': 'North America',
+        'California, USA': 'North America',
+        'Maine, USA': 'North America'
     };
     
     collectedCatObjects.forEach(cat => {
