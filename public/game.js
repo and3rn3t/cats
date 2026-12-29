@@ -954,6 +954,11 @@ function processSuccessfulEncounter(cat, action, isFirstAttempt, message, strate
     // Check for environment unlocks (v2.5.0)
     checkEnvironmentUnlocks();
     
+    // Count the new cat on its environment's card
+    if (window.renderEnvironmentSelector) {
+        renderEnvironmentSelector(gameState);
+    }
+    
     saveGameState();
     
     // Create visual effects

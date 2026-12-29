@@ -14,6 +14,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Choosing another environment works. Before, only the 8 cats of the Mystic Forest could be found, not all 40
 - The encyclopedia shows the cats that were found, and mini-games count for achievements and daily challenges
 - The four achievements for unlocking an environment can be earned
+- The environment cards count the cats that live there, right after each find, and the achievements for completing an
+  environment go by the same cats
 - World Traveler asks for 4 continents, not 5: the cats come from Africa, Asia, Europe and North America
 
 ---
