@@ -4,9 +4,8 @@
   "description": "Cat Collector - A fun, educational game for ages 10-12",
   "scripts": {
     "dev": "python -m http.server 8000 --directory public",
-    "deploy": "wrangler pages deploy public --project-name=cat-collector --commit-dirty=true",
-    "deploy:prod": "wrangler pages deploy public --project-name=cat-collector --branch=main",
-    "preview": "wrangler pages deploy public --project-name=cat-collector --branch=preview"
+    "deploy": "cf deploy ./public",
+    "preview": "cf previews deploy ./public --preview-name preview"
   },
   "repository": {
     "type": "git",
@@ -22,6 +21,6 @@
   "author": "and3rn3t",
   "license": "MIT",
   "devDependencies": {
-    "wrangler": "^4.42.0"
+    "cf": "^1.4.0"
   }
 }
