@@ -11,28 +11,19 @@
 
 It deploys with `cf`, Cloudflare's command line tool. [CF_GUIDE.md](CF_GUIDE.md) has the commands.
 
-### Moving from Cloudflare Pages
-
-The game was on Cloudflare Pages, which `cf` can't deploy. Until the first `cf` deploy, the live site still comes
-from Pages. To finish the move:
-
-1. Run `npm install`, then `npx cf auth login` once per computer.
-2. Run `npm run deploy`. It asks whether to point cats.andernet.dev at the Worker. Say yes, and the game is served by
-   the Worker from then on.
-3. In the Cloudflare dashboard, open the `cats-site` Worker, then **Settings** → **Builds**, and connect this
-   repository. Leave the build command empty, set the deploy command to `npx cf deploy ./public` and the preview
-   command to `npx cf previews deploy ./public`. Each push to `main` then goes live by itself, as before.
-4. Run `npx cf pages source disconnect cat-collector`, so the old Pages project stops building. Then delete
-   `wrangler.toml` here.
-
-To go back before step 4: remove cats.andernet.dev under the Worker's **Domains**, then set it up again under the
-Pages project's **Custom domains**.
+The game moved here from Cloudflare Pages on December 31, 2026. The old Pages project, `cat-collector`, still has its
+last version, but it no longer builds from this repository.
 
 ## Deployment Process
 
 ### Automatic Deployment
 
-A push to `main` goes live in about a minute, once the repository is connected (step 3 above).
+A push to `main` goes live by itself, and every other branch gets a test copy. Cloudflare does both, with the commands
+under **Settings** → **Builds** on the `cats-site` Worker:
+
+- Build command: none. There is nothing to build.
+- Deploy command: `npx cf deploy ./public`
+- Preview command: `npx cf previews deploy ./public`
 
 ### Manual Steps
 
