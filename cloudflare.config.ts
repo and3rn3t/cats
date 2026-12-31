@@ -7,6 +7,8 @@ export default defineConfig({
     compatibilityDate: '2026-12-31',
     // Every deploy points this address at the Worker.
     domains: ['cats.andernet.dev'],
+    // A branch's test copy gets an address of its own.
+    previewUrls: true,
     // The files come from the folder in the deploy command: `cf deploy ./public`.
     // No server code runs, and Cloudflare serves files like these for free.
     assets: {
