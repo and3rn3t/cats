@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 🔧 Changed
+
+- The game deploys with `cf`, Cloudflare's current command line tool, to a Cloudflare Worker instead of Cloudflare Pages
+
 ### 🐛 Fixed
 
 - Choosing another environment works. Before, only the 8 cats of the Mystic Forest could be found, not all 40

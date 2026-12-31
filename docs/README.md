@@ -56,7 +56,7 @@ Detailed bug fix documentation:
 Deployment procedures and configuration:
 
 - Main deployment guide
-- Wrangler CLI guide
+- cf (Cloudflare command line tool) guide
 - Version-specific deployment notes
 
 ## 🎯 I Want To

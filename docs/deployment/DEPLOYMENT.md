@@ -6,94 +6,46 @@
 
 ## Hosting Platform
 
-**Cloudflare Pages** - Connected to GitHub repository
+**Cloudflare Workers**, as a Worker (a small Cloudflare program) named `cats-site` that only serves the files in
+`public/`. No server code runs, so there is nothing to bill: Cloudflare serves files like these for free.
 
-## Deployment Setup
+It deploys with `cf`, Cloudflare's command line tool. [CF_GUIDE.md](CF_GUIDE.md) has the commands.
 
-### Repository
+### Moving from Cloudflare Pages
 
-- **GitHub**: `and3rn3t/cats`
-- **Branch**: `main`
-- **Auto-deploy**: ✅ Enabled (deploys on every push to main)
+The game was on Cloudflare Pages, which `cf` can't deploy. Until the first `cf` deploy, the live site still comes
+from Pages. To finish the move:
 
-### Build Configuration
+1. Run `npm install`, then `npx cf auth login` once per computer.
+2. Run `npm run deploy`. It asks whether to point cats.andernet.dev at the Worker. Say yes, and the game is served by
+   the Worker from then on.
+3. In the Cloudflare dashboard, open the `cats-site` Worker, then **Settings** → **Builds**, and connect this
+   repository. Leave the build command empty, set the deploy command to `npx cf deploy ./public` and the preview
+   command to `npx cf previews deploy ./public`. Each push to `main` then goes live by itself, as before.
+4. Run `npx cf pages source disconnect cat-collector`, so the old Pages project stops building. Then delete
+   `wrangler.toml` here.
 
-```text
-Project name: cat-collector
-Production branch: main
-Framework preset: None
-Build command: (none - pure vanilla JavaScript!)
-Build output directory: / (root)
-Custom domain: cats.andernet.dev
-```
+To go back before step 4: remove cats.andernet.dev under the Worker's **Domains**, then set it up again under the
+Pages project's **Custom domains**.
 
 ## Deployment Process
 
 ### Automatic Deployment
 
-Every time you push to `main`, Cloudflare Pages automatically:
-
-1. Detects the push
-2. Deploys the latest code
-3. Invalidates the CDN cache
-4. Makes changes live in ~1 minute
+A push to `main` goes live in about a minute, once the repository is connected (step 3 above).
 
 ### Manual Steps
 
 ```bash
-# 1. Make your changes
-# 2. Test locally
-python -m http.server 8000 --directory public
-# Visit http://localhost:8000
+# 1. Test locally
+npm run dev            # http://localhost:8000
 
-# 3. Commit changes
-git add .
-git commit -m "Your commit message"
+# 2. See what would be sent, without sending it
+npx cf deploy ./public --dry-run
 
-# 4. Push to GitHub
-git push origin main
-
-# 5. Cloudflare automatically deploys!
-# Visit https://cats.andernet.dev
-```
-
-### Direct Deployment with Wrangler CLI
-
-For instant deployment from your local machine:
-
-```bash
-# Quick deploy (with uncommitted changes)
-npm run deploy
-
-# Production deploy (from main branch)
-npm run deploy:prod
-
-# Preview deployment (test branch)
-npm run deploy:preview
-
-# Or use wrangler directly
-wrangler pages deploy public --project-name=cat-collector
-```
-
-**First-time setup:**
-
-```bash
-# 1. Install Wrangler globally
-npm install -g wrangler
-
-# 2. Authenticate with Cloudflare
-wrangler login
-
-# 3. Deploy!
+# 3. Put it live
 npm run deploy
 ```
-
-**Advantages of Wrangler:**
-- ✅ Deploy instantly from local machine
-- ✅ No need to commit/push to GitHub
-- ✅ Perfect for quick testing
-- ✅ Creates preview URLs for testing
-- ✅ Bypasses GitHub Actions delay
 
 ## Features
 
@@ -119,10 +71,10 @@ npm run deploy
 
 If you need to rollback to a previous version:
 
-1. Go to Cloudflare Dashboard → Pages → cat-collector
+1. Go to Cloudflare Dashboard → Workers & Pages → cats-site
 2. Click **Deployments** tab
-3. Find the previous successful deployment
-4. Click **"..."** → **Rollback to this deployment**
+3. Find the version that worked
+4. Click **"..."** → **Rollback**
 
 Or via git:
 
@@ -161,7 +113,7 @@ Current setup:
 ### Check Deployment Status
 
 1. Visit: <https://dash.cloudflare.com/>
-2. Navigate to: Workers & Pages → cat-collector
+2. Navigate to: Workers & Pages → cats-site
 3. View: Recent deployments and logs
 
 ### Check Live Site
@@ -175,7 +127,7 @@ Current setup:
 
 - Check Cloudflare dashboard for error logs
 - Verify git push succeeded: `git status`
-- Check build logs in Cloudflare Pages dashboard
+- Check the build logs under the Worker's **Deployments**
 
 ### Changes Not Showing
 
@@ -215,7 +167,7 @@ Potential Cloudflare features to explore:
 
 ## Support
 
-- **Cloudflare Docs**: <https://developers.cloudflare.com/pages/>
+- **Cloudflare Docs**: <https://developers.cloudflare.com/workers/static-assets/>
 - **GitHub Issues**: Use repository issues for bug reports
 - **Local Development**: `python -m http.server 8000 --directory public`
 

@@ -1,3 +1,7 @@
+# OLD HOSTING. Cloudflare Pages still reads this file each time main changes, so it stays until
+# cats.andernet.dev points at the Worker in cloudflare.config.ts and Pages is disconnected from
+# this repository. Without it, Pages would publish the whole repository instead of public/.
+#
 # Wrangler Configuration for Cat Collector
 # https://developers.cloudflare.com/pages/
 

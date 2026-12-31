@@ -64,7 +64,7 @@ Detailed documentation of fixes and patches.
 Deployment procedures and hosting configuration.
 
 - **[DEPLOYMENT.md](deployment/DEPLOYMENT.md)** - Main deployment guide
-- **[WRANGLER_GUIDE.md](deployment/WRANGLER_GUIDE.md)** - Cloudflare Wrangler CLI guide
+- **[CF_GUIDE.md](deployment/CF_GUIDE.md)** - Guide to cf, Cloudflare's command line tool
 - **Version-specific deployment docs** - Deployment notes for each release
 
 ### 📋 Root Level Documents
@@ -95,7 +95,7 @@ Deployment procedures and hosting configuration.
 - **Add a feature** → [DEVELOPER_GUIDE.md](guides/DEVELOPER_GUIDE.md) + [CONTRIBUTING.md](../CONTRIBUTING.md)
 - **Optimize performance** → [OPTIMIZATION.md](reference/OPTIMIZATION.md)
 - **Deploy the game** → [DEPLOYMENT.md](deployment/DEPLOYMENT.md)
-- **Use Wrangler** → [WRANGLER_GUIDE.md](deployment/WRANGLER_GUIDE.md)
+- **Use cf** → [CF_GUIDE.md](deployment/CF_GUIDE.md)
 
 ### 🎨 As a Designer
 
